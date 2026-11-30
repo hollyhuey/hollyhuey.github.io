@@ -364,6 +364,9 @@ headshot-span {
 /* Hide the <br> before typing text on desktop — show only on mobile */
 typy br { display: none; }
 
+/* Line break that only applies on mobile (turned on in the ≤576px block) */
+.mobile-br { display: none; }
+
 /* Mobile illustration in hero — hidden on desktop */
 .hero-illustration-mobile { display: none; }
 
@@ -428,6 +431,16 @@ typy br { display: none; }
   box-sizing: border-box;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* Figure rows (two panels of different shapes): no cropping, panels share the same height.
+   flex-grow on each link is set inline to that image's width/height ratio. */
+.research-img-row.figure-row { width: 90%; align-items: flex-start; }
+.research-img-row.figure-row a { flex-basis: 0; }
+.research-img-row.figure-row .research-img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  height: auto;
 }
 
 .research-figures {
@@ -615,6 +628,59 @@ input, button, select, optgroup, textarea {
 }
 
 /* =============================================
+   DESKTOP ONLY  ≥1001px
+   - Headshot vertically centered beside the bio text
+   - Soft white backing behind text so the scribble background doesn't interfere
+   ============================================= */
+@media (min-width: 1001px) {
+  /* The top headshot (above the bio) is for tablet/mobile only */
+  #headshot-content { display: none; }
+
+  /* Headshot floats top-right beside "what I do" + "what my impact is".
+     "who I am" starts beside it and wraps along the circle, then runs full width below. */
+  .bio-top-headshot {
+    float: right;
+    margin: 0.5em 0 0 1em;
+    shape-outside: circle(50%) content-box;
+    shape-margin: 1.5em;
+  }
+  .bio-top-headshot img {
+    display: block;
+    height: 22em;
+    width: auto;
+  }
+}
+/* Hidden outside desktop */
+.bio-top-headshot { display: none; }
+@media (min-width: 1001px) { .bio-top-headshot { display: block; } }
+
+/* Soft white backing behind the TEXT only (not images or the headshot), so the
+   scribble background stays visible but quieter behind words.
+   The box-shadow spread extends the white slightly past the text without shifting layout.
+   To adjust: change 0.45 (opacity, appears in each shadow below) and 0.9em / 0.45em
+   (how far the white reaches sideways / up and down). */
+#bio-header,
+#bio-main p,
+#bio-main h3,
+#bio-research h1,
+#bio-research .sub-research,
+#bio-research p,
+#bio-publications h1,
+ul.publications li {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 0.45em rgba(255, 255, 255, 0.45),
+              0.45em 0 0 0 rgba(255, 255, 255, 0.45),
+              -0.45em 0 0 0 rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+}
+/* A heading sitting directly above its paragraph: no bottom spread, so the two don't overlap */
+#bio-main h3 {
+  box-shadow: 0.45em 0 0 0 rgba(255, 255, 255, 0.45),
+              -0.45em 0 0 0 rgba(255, 255, 255, 0.45),
+              0 -0.45em 0 0 rgba(255, 255, 255, 0.45);
+}
+
+/* =============================================
    MEDIUM DESKTOP  ≤1000px
    ============================================= */
 @media (max-width: 1000px) {
@@ -639,7 +705,7 @@ input, button, select, optgroup, textarea {
   #landing_background { background-position: 50% 35%; }
 
   #headshot {
-    height: 14em;
+    height: 16em;
     padding-left: 3em;
   }
 
@@ -711,7 +777,7 @@ input, button, select, optgroup, textarea {
   #headshot {
     float: none;
     display: block;
-    height: 8em;
+    height: 11em;
     margin: 1em auto 0;
     padding: 0;
   }
@@ -771,8 +837,21 @@ input, button, select, optgroup, textarea {
   .indiv-pub-text { font-size: 0.9rem; }
   .publication-text { font-size: 0.9rem; }
 
-  .research-img-row { gap: 0.5em; }
+  /* Figures: full width, and image rows stack vertically instead of sitting side by side */
+  .research-img { width: 100%; padding: 6px; }
+  .research-img-row,
+  .research-img-row.figure-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.75em;
+  }
+  .research-img-row a,
+  .research-img-row.figure-row a { flex: none !important; width: 100%; }
   .research-img-row .research-img { padding: 6px; }
+
+  /* Hero tagline: break the line after "evals" on mobile */
+  .mobile-br { display: inline; }
 
   /* 3. Hero description — tighter spacing on mobile */
   .hero-desc-item { margin-bottom: 6px; }
