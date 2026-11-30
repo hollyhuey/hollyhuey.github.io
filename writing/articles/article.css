@@ -181,6 +181,29 @@ crossout::after, .crossout::after {
 /* Footnote jumped to from a reference gets a soft highlight */
 .article-footnotes li:target { background: #fff6d6; }
 
+/* ---------- Soft white backing behind text (scribble stays visible but quieter) ----------
+   Text only: not images, callouts, or quote blocks (those keep their own look).
+   The box-shadow spread extends the white slightly past the text without shifting layout.
+   To adjust: change 0.6 (opacity, appears in each shadow) and 0.45em (how far the white reaches). */
+.article-topbar > *,
+.article-header h1,
+.article-header .article-subtitle,
+.article-subtitle,
+.article-body > p,
+.article-body > h2,
+.article-body > h3,
+.article-body > h4,
+.article-body > ul,
+.article-body > ol,
+.article-body > center,
+.article-footnotes {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 0.45em rgba(255, 255, 255, 0.6),
+              0.45em 0 0 0 rgba(255, 255, 255, 0.6),
+              -0.45em 0 0 0 rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+}
+
 @media (max-width: 576px) {
   .article-body p, .article-body li { font-size: 0.95rem; }
   .article-statement { font-size: 1.1em !important; }

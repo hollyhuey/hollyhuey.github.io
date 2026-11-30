@@ -25,6 +25,19 @@
     /* "(last edited: ...)" tags are hidden for now.
        To show them, change "display: none" to "display: inline" below. */
     .toc-edited { display: none; margin-left: 0.5em; color: #999; }
+    /* Soft white backing behind the text (scribble stays visible but quieter).
+       To adjust: change 0.6 (opacity, in each shadow) and 0.45em (how far the white reaches). */
+    .toc-back,
+    #toc-wrapper h1,
+    #toc-wrapper .line-transition > p,
+    .sub-pubs,
+    .toc-list {
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 0 0.45em rgba(255, 255, 255, 0.6),
+                  0.45em 0 0 0 rgba(255, 255, 255, 0.6),
+                  -0.45em 0 0 0 rgba(255, 255, 255, 0.6);
+      border-radius: 4px;
+    }
     /* Keep each title on one line on wide screens */
     @media (min-width: 1100px) { .toc-title { white-space: nowrap; } }
     /* A bit more space under the section heading on non-mobile */

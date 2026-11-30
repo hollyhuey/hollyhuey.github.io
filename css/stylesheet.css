@@ -657,7 +657,7 @@ input, button, select, optgroup, textarea {
 /* Soft white backing behind the TEXT only (not images or the headshot), so the
    scribble background stays visible but quieter behind words.
    The box-shadow spread extends the white slightly past the text without shifting layout.
-   To adjust: change 0.45 (opacity, appears in each shadow below) and 0.9em / 0.45em
+   To adjust: change 0.6 (opacity, appears in each shadow below) and 0.9em / 0.45em
    (how far the white reaches sideways / up and down). */
 #bio-header,
 #bio-main p,
@@ -667,17 +667,17 @@ input, button, select, optgroup, textarea {
 #bio-research p,
 #bio-publications h1,
 ul.publications li {
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 0 0.45em rgba(255, 255, 255, 0.45),
-              0.45em 0 0 0 rgba(255, 255, 255, 0.45),
-              -0.45em 0 0 0 rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 0.45em rgba(255, 255, 255, 0.6),
+              0.45em 0 0 0 rgba(255, 255, 255, 0.6),
+              -0.45em 0 0 0 rgba(255, 255, 255, 0.6);
   border-radius: 4px;
 }
 /* A heading sitting directly above its paragraph: no bottom spread, so the two don't overlap */
 #bio-main h3 {
-  box-shadow: 0.45em 0 0 0 rgba(255, 255, 255, 0.45),
-              -0.45em 0 0 0 rgba(255, 255, 255, 0.45),
-              0 -0.45em 0 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0.45em 0 0 0 rgba(255, 255, 255, 0.6),
+              -0.45em 0 0 0 rgba(255, 255, 255, 0.6),
+              0 -0.45em 0 0 rgba(255, 255, 255, 0.6);
 }
 
 /* =============================================
