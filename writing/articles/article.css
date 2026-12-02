@@ -61,7 +61,9 @@
 }
 
 /* Centered medium heading (e.g. a mid-section callout title) */
-.article-body h3.article-h-center { text-align: center; }
+/* The paragraph above already adds 1.1em below itself; the negative top margin trims the
+   collapsed gap so the space above equals the 0.4em below (symmetrical). */
+.article-body h3.article-h-center { text-align: center; margin-top: -0.7em; }
 
 /* ---------- Small bold sub-heading (h4) ---------- */
 .article-body h4 {

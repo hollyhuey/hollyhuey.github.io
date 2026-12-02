@@ -17,7 +17,9 @@
     .toc-list { list-style: none; padding: 0; margin: 0.2em 0 0; }
     /* Two columns: title | date. The title column automatically fits the longest title. */
     .toc-list { display: grid; grid-template-columns: minmax(0, max-content) max-content; column-gap: 1em; row-gap: 0.4em; align-items: baseline; }
-    .toc-list li { display: contents; }
+    /* Each entry is its own row that shares the list's columns, so a title stays in the
+       first column even when its date hasn't loaded (e.g. when opened as a file:// page). */
+    .toc-list li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; }
     .sub-pubs { color: #888; }
     .toc-section-desc { margin: 0.1em 0 0; font-size: 0.95em; }
     .toc-title { font-size: 0.95em; }
@@ -70,36 +72,36 @@
             <!-- Entry: duplicate this <li> for each article. Set href to the article file
                  (e.g. articles/my-article.html). The date on the right is filled in
                  automatically from that article's own date. -->
-            <li><div class="toc-title"><a href="articles/readme.html" class="external">README</a></div></li>
-            <li><div class="toc-title"><a href="articles/about_me_2026.html" class="external">About Me in 2026: Table of Contents</a></div></li>
-            <li><div class="toc-title"><a href="articles/networking_for_introverts.html" class="external">Networking for introverts</a></div></li>
-            <li><div class="toc-title"><a href="articles/networking_misconceptions.html" class="external">Networking misconceptions</a></div></li>
-            <li><div class="toc-title"><a href="articles/about_me_2016.html" class="external">About me in 2016: Learning to network</a></div></li>
-            <li><div class="toc-title"><a href="articles/human_readable_resumes.html" class="external">Resumes should be human-readable</a></div></li>
-            <li><div class="toc-title"><a href="articles/networking_email_formula.html" class="external">Writing networking emails: The basic formula</a></div></li>
-            <li><div class="toc-title"><a href="articles/referrals.html" class="external">Referrals: Helpful but (likely) not a deal-breaker</a></div></li>
-            <li><div class="toc-title"><a href="articles/resume_linkedin_website.html" class="external">Resume, LinkedIn, and the personal website. You need all 3.</a></div></li>
-            <li><div class="toc-title"><a href="articles/academia_industry_similarities.html" class="external">Academia and industry aren’t that different</a></div></li>
-            <li><div class="toc-title"><a href="articles/interview_questions.html" class="external">Always ask questions at the end of an interview</a></div></li>
-            <li><div class="toc-title"><a href="articles/luck_and_networking.html" class="external">It’s all about luck, but there are ways to make yourself luckier</a></div></li>
-            <li><div class="toc-title"><a href="articles/applying_to_industry_internships.html" class="external">Applying to industry internships during the PhD</a></div></li>
-            <li><div class="toc-title"><a href="articles/doing_industry_internships.html" class="external">Doing industry internships during your PhD</a></div></li>
-            <li><div class="toc-title"><a href="articles/no_internship.html" class="external">What if you can’t do an internship?</a></div></li>
-            <li><div class="toc-title"><a href="articles/be_transparent_with_advisor.html" class="external">Be transparent with your PhD advisor</a></div></li>
-            <li><div class="toc-title"><a href="articles/job_hunting_tips.html" class="external">Random job hunting tips</a></div></li>
-            <li><div class="toc-title"><a href="articles/negotiating_job_offer.html" class="external">Negotiating the job offer</a></div></li>
-            <li><div class="toc-title"><a href="articles/slidesmithing.html" class="external">Slidesmithing in industry vs. academia</a></div></li>
-            <li><div class="toc-title"><a href="articles/first_365_days.html" class="external">The first 365 days of your first job in industry</a></div></li>
-            <li><div class="toc-title"><a href="articles/mentors_in_industry.html" class="external">Mentors in industry</a></div></li>
-            <li><div class="toc-title"><a href="articles/stay_in_academia.html" class="external">Stay in academia if it’s your dream</a></div></li>
-            <li><div class="toc-title"><a href="articles/industry_is_just_work.html" class="external">Only academics call it “industry”, but to everyone else it’s just called “work”</a></div></li>
-            <li><div class="toc-title"><a href="articles/other_side_1_networking_chats.html" class="external">On the other side #1: How I choose who I have networking chats with</a></div></li>
-            <li><div class="toc-title"><a href="articles/other_side_2_interviewing_grad_students.html" class="external">On the other side #2: What I look for when interviewing grad students</a></div></li>
-            <li><div class="toc-title"><a href="articles/other_side_3_converting_contractors.html" class="external">On the other side #3: What I look for when converting contractors to full-time</a></div></li>
-            <li><div class="toc-title"><a href="articles/recruiters_and_calls.html" class="external">External recruiters & recruiter calls</a></div></li>
-            <li><div class="toc-title"><a href="articles/ignore_job_descriptions.html" class="external">You can mostly ignore job descriptions</a></div></li>
-            <li><div class="toc-title"><a href="articles/public_speaking_resources.html" class="external">Some public speaking resources</a></div></li>
-            <li><div class="toc-title"><a href="articles/other_advice_resources.html" class="external">Other advice resources</a></div></li>
+            <li><div class="toc-title"><a href="articles/readme.html" class="external">README</a></div><div class="toc-meta">Oct 15 2026</div></li>
+            <li><div class="toc-title"><a href="articles/about_me_2026.html" class="external">About Me in 2026: Table of Contents</a></div><div class="toc-meta">Nov 5 2026</div></li>
+            <li><div class="toc-title"><a href="articles/networking_for_introverts.html" class="external">Networking for introverts</a></div><div class="toc-meta">Oct 15 2026</div></li>
+            <li><div class="toc-title"><a href="articles/networking_misconceptions.html" class="external">Networking misconceptions</a></div><div class="toc-meta">Oct 15 2026</div></li>
+            <li><div class="toc-title"><a href="articles/about_me_2016.html" class="external">About me in 2016: Learning to network</a></div><div class="toc-meta">Oct 15 2026</div></li>
+            <li><div class="toc-title"><a href="articles/human_readable_resumes.html" class="external">Resumes should be human-readable</a></div><div class="toc-meta">Oct 15 2026</div></li>
+            <li><div class="toc-title"><a href="articles/networking_email_formula.html" class="external">Writing networking emails: The basic formula</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/referrals.html" class="external">Referrals: Helpful but (likely) not a deal-breaker</a></div><div class="toc-meta">Oct 15 2026</div></li>
+            <li><div class="toc-title"><a href="articles/resume_linkedin_website.html" class="external">Resume, LinkedIn, and the personal website. You need all 3.</a></div><div class="toc-meta">Nov 5 2026</div></li>
+            <li><div class="toc-title"><a href="articles/academia_industry_similarities.html" class="external">Academia and industry aren’t that different</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/interview_questions.html" class="external">Always ask questions at the end of an interview</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/luck_and_networking.html" class="external">It’s all about luck, but there are ways to make yourself luckier</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/applying_to_industry_internships.html" class="external">Applying to industry internships during the PhD</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/doing_industry_internships.html" class="external">Doing industry internships during your PhD</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/no_internship.html" class="external">What if you can’t do an internship?</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/be_transparent_with_advisor.html" class="external">Be transparent with your PhD advisor</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/job_hunting_tips.html" class="external">Random job hunting tips</a></div><div class="toc-meta">Oct 16 2026</div></li>
+            <li><div class="toc-title"><a href="articles/negotiating_job_offer.html" class="external">Negotiating the job offer</a></div><div class="toc-meta">Oct 26 2026</div></li>
+            <li><div class="toc-title"><a href="articles/slidesmithing.html" class="external">Slidesmithing in industry vs. academia</a></div><div class="toc-meta">(coming soon)</div></li>
+            <li><div class="toc-title"><a href="articles/first_365_days.html" class="external">The first 365 days of your first job in industry</a></div><div class="toc-meta">Oct 23 2026</div></li>
+            <li><div class="toc-title"><a href="articles/mentors_in_industry.html" class="external">Mentors in industry</a></div><div class="toc-meta">Oct 23 2026</div></li>
+            <li><div class="toc-title"><a href="articles/stay_in_academia.html" class="external">Stay in academia if it’s your dream</a></div><div class="toc-meta">Oct 23 2026</div></li>
+            <li><div class="toc-title"><a href="articles/industry_is_just_work.html" class="external">Only academics call it “industry”, but to everyone else it’s just called “work”</a></div><div class="toc-meta">Oct 23 2026</div></li>
+            <li><div class="toc-title"><a href="articles/other_side_1_networking_chats.html" class="external">On the other side #1: How I choose who I have networking chats with</a></div><div class="toc-meta">Oct 23 2026</div></li>
+            <li><div class="toc-title"><a href="articles/other_side_2_interviewing_grad_students.html" class="external">On the other side #2: What I look for when interviewing grad students</a></div><div class="toc-meta">(coming soon)</div></li>
+            <li><div class="toc-title"><a href="articles/other_side_3_converting_contractors.html" class="external">On the other side #3: What I look for when converting contractors to full-time</a></div><div class="toc-meta">(coming soon)</div></li>
+            <li><div class="toc-title"><a href="articles/recruiters_and_calls.html" class="external">External recruiters & recruiter calls</a></div><div class="toc-meta">Oct 26 2026</div></li>
+            <li><div class="toc-title"><a href="articles/ignore_job_descriptions.html" class="external">You can mostly ignore job descriptions</a></div><div class="toc-meta">(coming soon)</div></li>
+            <li><div class="toc-title"><a href="articles/public_speaking_resources.html" class="external">Some public speaking resources</a></div><div class="toc-meta">May 4 2026</div></li>
+            <li><div class="toc-title"><a href="articles/other_advice_resources.html" class="external">Other advice resources</a></div><div class="toc-meta">Oct 15 2026</div></li>
           </ul>
         </div>
 
@@ -111,7 +113,7 @@
     // (Needs the site served over http, e.g. localhost or GitHub Pages.)
     document.querySelectorAll('.toc-list li').forEach(function (li) {
       var link = li.querySelector('a[href]');
-      if (!link || link.getAttribute('href') === '#' || li.querySelector('.toc-meta')) return;
+      if (!link || link.getAttribute('href') === '#') return;
       fetch(link.href)
         .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
         .then(function (html) {
@@ -119,8 +121,9 @@
           var date = doc.querySelector('.article-date');
           var edited = doc.querySelector('.article-edited');
           if (!date) return;
-          var meta = document.createElement('div');
-          meta.className = 'toc-meta';
+          // Dates are also hard-coded in the HTML (so they show on file:// pages); replace with the live value.
+          var meta = li.querySelector('.toc-meta');
+          if (!meta) { meta = document.createElement('div'); meta.className = 'toc-meta'; li.appendChild(meta); }
           meta.textContent = date.textContent.trim();
           if (edited) {
             var span = document.createElement('span');
@@ -128,7 +131,6 @@
             span.textContent = edited.textContent.trim();
             meta.appendChild(span);
           }
-          li.appendChild(meta);
         })
         .catch(function () {});
     });
